@@ -1,0 +1,68 @@
+BinaryPeriods.ordinary_moments (z : ℂ) :
+  BinaryPeriods.ordinary z ↔
+    ∃ d,
+      1 ≤ d ∧
+        ∃ S ⊆ PrimePeriods.UP.FullOrdinary.Q (d + 2),
+          (OAI.NumberTheory.Transcendence.Geo.SA ∅ fun x => x ∈ S) ∧
+            IsCompact S ∧
+              S = closure (interior S) ∧
+                (interior S).Nonempty ∧
+                  MeasureTheory.volume S = 1 ∧
+                    ∫ (x : PrimePeriods.Point (d + 2)) in S,
+                        ↑(x (Fin.last d).castSucc) + Complex.I * ↑(x (Fin.last (d + 1))) =
+                      z
+'BinaryPeriods.ordinary_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPeriods.exponential_kernel (z : ℂ) :
+  BinaryPeriods.exponential z ↔
+    ∃ d G,
+      (OAI.NumberTheory.Transcendence.Geo.SA ∅ fun x => x ∈ G) ∧
+        G ⊆ PrimePeriods.UP.Full.Envelope.H d ∧
+          IsClosed G ∧
+            (interior G).Nonempty ∧
+              G = closure (interior G) ∧
+                (IsProperMap fun x => PrimePeriods.UP.Full.phase ↑x) ∧
+                  (∃ r t, ∀ x ∈ G, r < (PrimePeriods.UP.Full.phase x).re ∧ |(PrimePeriods.UP.Full.phase x).im| < t) ∧
+                    MeasureTheory.IntegrableOn PrimePeriods.UP.Full.kernel G MeasureTheory.volume ∧
+                      ∫ (x : PrimePeriods.Point (d + 3)) in G, PrimePeriods.UP.Full.kernel x = z
+'BinaryPeriods.exponential_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPeriods.block_integrals (e : Bool) (z : ℂ) :
+  BinaryPeriods.belongs e z ↔ (∃ l, PrimePeriods.UP.mass e l = z.re) ∧ ∃ k, PrimePeriods.UP.mass e k = z.im
+'BinaryPeriods.block_integrals' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPeriods.grid_rate (e : Bool) (l : List PrimePeriods.UP.Block) :
+  ∃ K,
+    0 < K ∧ ∀ᶠ (n : ℕ) in Filter.atTop, |↑(PrimePeriods.UP.sampleQ e l n) - PrimePeriods.UP.mass e l| ≤ K / 2 ^ (2 * n)
+'BinaryPeriods.grid_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPeriods.rational_grids (e : Bool) (z : ℂ) :
+  BinaryPeriods.belongs e z ↔
+    ∃ l k,
+      Filter.Tendsto (fun n => ↑(PrimePeriods.UP.sampleQ e l n) + ↑(PrimePeriods.UP.sampleQ e k n) * Complex.I)
+        Filter.atTop (nhds z)
+'BinaryPeriods.rational_grids' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPeriods.monotonicity (r i : ℕ → ℤ) :
+  Monotone (PrimePeriods.UP.transCounter r i) ∧ ∀ (e : Bool), Monotone (PrimePeriods.UP.periodCounter e r i)
+'BinaryPeriods.monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPeriods.finite_prefix {r i r' i' : ℕ → ℤ} {h : ℕ} (hr : ∀ k ≤ h, r k = r' k) (hi : ∀ k ≤ h, i k = i' k) :
+  PrimePeriods.UP.transCounter r i h = PrimePeriods.UP.transCounter r' i' h ∧
+    ∀ (e : Bool), PrimePeriods.UP.periodCounter e r i h = PrimePeriods.UP.periodCounter e r' i' h
+'BinaryPeriods.finite_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPeriods.transcendence (z : ℂ) :
+  Filter.Tendsto (PrimePeriods.UP.transCounter (PrimePeriods.UP.reDigit z) (PrimePeriods.UP.imDigit z)) Filter.atTop
+      Filter.atTop ↔
+    Transcendental ℚ z
+'BinaryPeriods.transcendence' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPeriods.period_membership (e : Bool) (z : ℂ) :
+  (∃ B, ∀ (h : ℕ), PrimePeriods.UP.periodCounter e (PrimePeriods.UP.reDigit z) (PrimePeriods.UP.imDigit z) h ≤ B) ↔
+    BinaryPeriods.belongs e z
+'BinaryPeriods.period_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPeriods.ordinary_digits (z : ℂ) :
+  Transcendental ℚ z ∧ BinaryPeriods.ordinary z ↔
+    Filter.Tendsto (PrimePeriods.UP.transCounter (PrimePeriods.UP.reDigit z) (PrimePeriods.UP.imDigit z)) Filter.atTop
+        Filter.atTop ∧
+      ∃ B, ∀ (h : ℕ), PrimePeriods.UP.periodCounter false (PrimePeriods.UP.reDigit z) (PrimePeriods.UP.imDigit z) h ≤ B
+'BinaryPeriods.ordinary_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryPeriods.exponential_digits (z : ℂ) :
+  Transcendental ℚ z ∧ BinaryPeriods.exponential z ↔
+    Filter.Tendsto (PrimePeriods.UP.transCounter (PrimePeriods.UP.reDigit z) (PrimePeriods.UP.imDigit z)) Filter.atTop
+        Filter.atTop ∧
+      ∃ B, ∀ (h : ℕ), PrimePeriods.UP.periodCounter true (PrimePeriods.UP.reDigit z) (PrimePeriods.UP.imDigit z) h ≤ B
+'BinaryPeriods.exponential_digits' depends on axioms: [propext, Classical.choice, Quot.sound]

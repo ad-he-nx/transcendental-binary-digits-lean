@@ -1,0 +1,226 @@
+name = "TranscendentalBinaryDigits"
+version = "2.0.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "OAI"
+globs = ["OAI.**"]
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "AffineExponential"
+
+[[lean_lib]]
+name = "AlgebraicBranches"
+
+[[lean_lib]]
+name = "Amplitudes"
+
+[[lean_lib]]
+name = "Applications"
+
+[[lean_lib]]
+name = "AxisGeometry"
+
+[[lean_lib]]
+name = "AxisPhase"
+
+[[lean_lib]]
+name = "AxisRate"
+
+[[lean_lib]]
+name = "AxisTests"
+
+[[lean_lib]]
+name = "BlockEncoding"
+
+[[lean_lib]]
+name = "ChartConvergence"
+
+[[lean_lib]]
+name = "ChartProjection"
+
+[[lean_lib]]
+name = "Classification"
+
+[[lean_lib]]
+name = "ComplexForms"
+
+[[lean_lib]]
+name = "ComplexRegular"
+
+[[lean_lib]]
+name = "CoordinateForms"
+
+[[lean_lib]]
+name = "CubeCalculus"
+
+[[lean_lib]]
+name = "CubeForms"
+
+[[lean_lib]]
+name = "DampingTail"
+
+[[lean_lib]]
+name = "ExponentialBounds"
+
+[[lean_lib]]
+name = "ExponentialLayers"
+
+[[lean_lib]]
+name = "FiberCuts"
+
+[[lean_lib]]
+name = "FiniteVolumes"
+
+[[lean_lib]]
+name = "FormReduction"
+
+[[lean_lib]]
+name = "FullAssembly"
+
+[[lean_lib]]
+name = "FullEnvelope"
+
+[[lean_lib]]
+name = "FullLift"
+
+[[lean_lib]]
+name = "FullOrdinary"
+
+[[lean_lib]]
+name = "GraphRefinement"
+
+[[lean_lib]]
+name = "LabeledSets"
+
+[[lean_lib]]
+name = "LayerChart"
+
+[[lean_lib]]
+name = "LayerPeriod"
+
+[[lean_lib]]
+name = "LocalCHH"
+
+[[lean_lib]]
+name = "LocalIndependence"
+
+[[lean_lib]]
+name = "LocalRegular"
+
+[[lean_lib]]
+name = "LowerGrowth"
+
+[[lean_lib]]
+name = "LowerSets"
+
+[[lean_lib]]
+name = "NaiveComplex"
+
+[[lean_lib]]
+name = "NaivePeriods"
+
+[[lean_lib]]
+name = "PackedTerms"
+
+[[lean_lib]]
+name = "PeriodClasses"
+
+[[lean_lib]]
+name = "PeriodDigits"
+
+[[lean_lib]]
+name = "PhaseLift"
+
+[[lean_lib]]
+name = "PhasePolynomial"
+
+[[lean_lib]]
+name = "PowerChart"
+
+[[lean_lib]]
+name = "PrefixCounters"
+
+[[lean_lib]]
+name = "PrefixTrans"
+
+[[lean_lib]]
+name = "PrimePeriodsV2"
+
+[[lean_lib]]
+name = "PrimePeriodsV3"
+
+[[lean_lib]]
+name = "PrimitiveEvaluator"
+
+[[lean_lib]]
+name = "PrimitiveGrid"
+
+[[lean_lib]]
+name = "PrimitiveRationals"
+
+[[lean_lib]]
+name = "PrimitiveTable"
+
+[[lean_lib]]
+name = "ProperHeight"
+
+[[lean_lib]]
+name = "ProperPeriods"
+
+[[lean_lib]]
+name = "ProperReduction"
+
+[[lean_lib]]
+name = "Quantile"
+
+[[lean_lib]]
+name = "RealCHH"
+
+[[lean_lib]]
+name = "RegularSheets"
+
+[[lean_lib]]
+name = "SectionLength"
+
+[[lean_lib]]
+name = "SemialgebraicBoundary"
+
+[[lean_lib]]
+name = "SemialgebraicTerms"
+
+[[lean_lib]]
+name = "SharpPhase"
+
+[[lean_lib]]
+name = "SharpRate"
+
+[[lean_lib]]
+name = "SingleKZ"
+
+[[lean_lib]]
+name = "TameHeight"
+
+[[lean_lib]]
+name = "TermBrackets"
+
+[[lean_lib]]
+name = "VerticalFubini"
+
+[[lean_lib]]
+name = "VolumesAndCost"
+
+[[lean_lib]]
+name = "WeightedPress"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

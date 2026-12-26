@@ -1,0 +1,195 @@
+version: v0.4
+project:
+  name: 'Transcendental numbers and their binary digits: A characterization of ordinary and exponential
+    periods'
+  authors:
+  - Adam Henriksson
+  responsible_maintainers:
+  - Adam Henriksson
+  license: CC-BY-4.0
+  description: Two nondecreasing counters characterize transcendental ordinary and exponential periods
+    from the binary prefixes of their real and imaginary parts. For each class, membership together
+    with transcendence is equivalent to divergence of the polynomial counter and boundedness of the
+    period counter. The ordinary representation uses two coordinate moments of one compact body of unit
+    volume. The exponential representation uses one fixed kernel on a closed semialgebraic set. The
+    exponential input is a naive integral in real coordinates with a proper exponent of bounded imaginary
+    part. The rational grid sums used in the test have an eventual error bound of order 4 to the power
+    −n for each fixed block list.
+classification:
+  arxiv:
+  - math.NT
+  - math.LO
+  msc2020:
+  - 11J81
+  - 68V20
+sources:
+- type: paper
+  title: 'Transcendental numbers and their binary digits: A characterization of ordinary and exponential
+    periods'
+  authors:
+  - Adam Henriksson
+  location: v2, 26 December 2026, paper/Periods.pdf
+  relationship: formalizes
+  note: Theorem 1, Proposition 5, Lemma 6, equation (10) and Theorem 7 of the main paper. The PDF and
+    LaTeX source are unchanged.
+  id: https://zenodo.org/records/25664113
+- type: software
+  title: Lean proofs for Transcendental numbers and their binary digits
+  authors:
+  - Adam Henriksson
+  id: https://zenodo.org/records/25664113
+  relationship: adapts
+  location: Transcendental-numbers-and-their-binary-digits-Lean.zip
+  note: Selected proof dependencies from the v2 package, ported from Lean 4.34.1 to Lean 4.36.0, with
+    new standalone statements and comparison proofs.
+- type: software
+  title: OpenAI math
+  authors:
+  - OpenAI
+  id: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean
+  relationship: background
+  note: The required semialgebraic geometry sources are included under OAI with their Apache 2.0 license.
+    Challenge.lean restates the first-order definitions from Geo/SA/Defs.lean.
+- type: paper
+  title: Exponential periods and o-minimality
+  authors:
+  - Johan Commelin
+  - Philipp Habegger
+  - Annette Huber
+  id: https://arxiv.org/abs/2007.08280v4
+  relationship: background
+  note: The geometric interpretation and the application of the comparison theorem to the absolutely
+    convergent class are written steps.
+- type: paper
+  title: Periods as densities of primes and the complexity of membership
+  authors:
+  - Adam Henriksson
+  relationship: background
+  id: https://zenodo.org/records/24970175
+  note: v1, 8 December 2026. Cited as reference [4] in the main paper.
+status:
+  scope: The main paper through Theorem 7, limited to the eleven declarations listed below.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: BinaryPeriods.ordinary_moments
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: BinaryPeriods.exponential_kernel
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: BinaryPeriods.block_integrals
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: BinaryPeriods.grid_rate
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: BinaryPeriods.rational_grids
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: BinaryPeriods.monotonicity
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: BinaryPeriods.finite_prefix
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: BinaryPeriods.transcendence
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: BinaryPeriods.period_membership
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: BinaryPeriods.ordinary_digits
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: BinaryPeriods.exponential_digits
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3 Astra
+    tool_setup: Mathematical development, programming, Lean formalization and drafting, as described
+      in the paper.
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4, Lake, Mathlib and Python for the port, statement comparison and verification
+      setup.
+  notes: AI tools assisted with research, programming and drafting. The principal AI contribution to
+    the proof came from GPT-6.3 Astra. OpenAI Codex prepared the port and the Palomar comparison.
+alignment:
+  statements:
+  - source: Theorem 1 (1)
+    lean: BinaryPeriods.ordinary_moments
+    module: Solution
+    status: proved
+    note: One unit-volume compact regular closed semialgebraic body in a fixed box gives the two moments.
+  - source: Theorem 1 (2)
+    lean: BinaryPeriods.exponential_kernel
+    module: Solution
+    status: proved
+    note: The integrand is exp(−s + iv). The support lies in the prescribed envelope and is the closure
+      of its nonempty interior.
+  - source: Proposition 5
+    lean: BinaryPeriods.block_integrals
+    module: Solution
+    status: proved
+    note: Separate finite lists of blocks represent the real and imaginary components.
+  - source: Lemma 6
+    lean: BinaryPeriods.grid_rate
+    module: Solution
+    status: proved
+    note: For each fixed list the eventual error is bounded by a constant times 4 to the power −n.
+  - source: Section 5, equation (10)
+    lean: BinaryPeriods.rational_grids
+    module: Solution
+    status: proved
+    note: The two grid sums converge jointly to the complex number for some pair of lists exactly when
+      it belongs to the class.
+  - source: Theorem 7
+    lean: BinaryPeriods.monotonicity
+    module: Solution
+    status: proved
+    note: Monotonicity holds for any two integer input streams.
+  - source: Theorem 7
+    lean: BinaryPeriods.finite_prefix
+    module: Solution
+    status: proved
+    note: Both counters depend only on indices zero through h at stage h.
+  - source: Theorem 7, polynomial test
+    lean: BinaryPeriods.transcendence
+    module: Solution
+    status: proved
+    note: Divergence of the polynomial counter is equivalent to transcendence over the rationals.
+  - source: Theorem 7, period test
+    lean: BinaryPeriods.period_membership
+    module: Solution
+    status: proved
+    note: Boundedness of the second counter is equivalent to membership in the selected class.
+  - source: Theorem 7, ordinary case
+    lean: BinaryPeriods.ordinary_digits
+    module: Solution
+    status: proved
+    note: The two conditions characterize transcendental ordinary periods.
+  - source: Theorem 7, exponential case
+    lean: BinaryPeriods.exponential_digits
+    module: Solution
+    status: proved
+    note: The two conditions characterize transcendental naive exponential periods with bounded imaginary
+      part of the exponent.
+fidelity:
+  divergences: The exponential class starts with a naive integral in real coordinates. An explicit finite
+    partition and absolute integrability are included in the presentation. Existence, convergence and
+    independence of the partition follow in Lean. The conversion from geometric data and the external
+    comparison with the absolutely convergent class remain written arguments. The later results in Sections
+    7 and 8 and the separate supplement are outside this comparison.
+review:
+  status: unchecked
+  notes: The preprint has not undergone peer review.

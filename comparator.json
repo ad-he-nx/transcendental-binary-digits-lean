@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BinaryPeriods.ordinary_moments",
+    "BinaryPeriods.exponential_kernel",
+    "BinaryPeriods.block_integrals",
+    "BinaryPeriods.grid_rate",
+    "BinaryPeriods.rational_grids",
+    "BinaryPeriods.monotonicity",
+    "BinaryPeriods.finite_prefix",
+    "BinaryPeriods.transcendence",
+    "BinaryPeriods.period_membership",
+    "BinaryPeriods.ordinary_digits",
+    "BinaryPeriods.exponential_digits"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
