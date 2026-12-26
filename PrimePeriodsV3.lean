@@ -35,20 +35,20 @@ def times : List ℚ → List ℚ → List ℚ
   | a::p, q => plus (q.map (a*·)) (0::times p q)
 
 def expand (x : Vec d) (r : ℚ) : Poly d → List ℚ
-  | .const z => [z]
   | .coord j => [x j]
   | .last => [r,-1]
   | .add p q => plus (expand x r p) (expand x r q)
   | .mul p q => times (expand x r p) (expand x r q)
+  | .const z => [z]
 
 def positive : List ℚ → Bool
   | [] => false
   | a::p => if a = 0 then positive p else decide (0 < a)
 
 def leftTest (x : Vec d) (r : ℚ) : Test d → Bool
-  | .pos p => positive (expand x r p)
   | .neg t => !(leftTest x r t)
   | .both t u => leftTest x r t && leftTest x r u
+  | .pos p => positive (expand x r p)
 
 noncomputable def ev (z : ℝ) : List ℚ → ℝ
   | [] => 0
@@ -177,16 +177,16 @@ open Term
 variable {d : ℕ}
 
 def evalQ (x : Vec d) (r : ℚ) : Poly d → ℚ
-  | .const z => z
   | .coord j => x j
   | .last => r
   | .add p q => evalQ x r p + evalQ x r q
   | .mul p q => evalQ x r p * evalQ x r q
+  | .const z => z
 
 def runQ (x : Vec d) (r : ℚ) : Test d → Bool
-  | .pos p => decide (0 < evalQ x r p)
   | .neg t => !(runQ x r t)
   | .both t u => runQ x r t && runQ x r u
+  | .pos p => decide (0 < evalQ x r p)
 
 lemma evalQ_correct (x : Vec d) (r : ℚ) (p : Poly d) :
     (evalQ x r p:ℝ) = p.eval (lift x) r := by
