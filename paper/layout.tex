@@ -1,0 +1,70 @@
+% Common typesetting for the two papers. Compile with XeLaTeX.
+\usepackage[a4paper,twoside,hmargin=26mm,top=27mm,bottom=25mm,headheight=16pt,headsep=19.9pt,footskip=24pt]{geometry}
+\usepackage{lmodern}
+\usepackage[no-math]{fontspec}
+\newfontface\titleface{Open Sans Semibold}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{enumitem,booktabs,xcolor,fancyhdr,titlesec,needspace}
+\definecolor{ink}{HTML}{172432}
+\definecolor{navy}{HTML}{183653}
+\definecolor{teal}{HTML}{006B61}
+\definecolor{ruleblue}{HTML}{8299A8}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true,unicode]{hyperref}
+\hypersetup{pdfauthor={Adam Henriksson},pdflang={en},pdfdisplaydoctitle}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\sffamily\small\color{teal}\thepage}
+\fancyhead[LO,RE]{\sffamily\small\color{navy}\runtitle}
+\renewcommand{\headrulewidth}{.36pt}
+\renewcommand{\headrule}{{\color{ruleblue}\hrule height \headrulewidth width\headwidth}\vskip-\headrulewidth}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\sffamily\small\color{teal}\thepage}}
+\titleformat{\section}{\sffamily\Large\bfseries\color{navy}}{\thesection.}{.55em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{navy}}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{3.35ex plus .6ex minus .4ex}{1.55ex}
+\titlespacing*{\subsection}{0pt}{2.6ex plus .5ex minus .4ex}{1ex}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{12pt}
+\setlength{\emergencystretch}{1.25em}
+\setlist{leftmargin=1.9em,itemsep=2.3pt,topsep=3pt,parsep=0pt}
+\linespread{1.030}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\predisplaypenalty=7000
+\newtheoremstyle{result}{8pt plus 2pt minus 1pt}{7pt plus 1pt minus 1pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.45em}{\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont(#3)}}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\paperhead}[2]{%
+ \color{ink}\thispagestyle{first}
+ \vspace*{-1.7pt}%
+ {\centering
+ {\titleface\fontsize{17bp}{20bp}\selectfont\color{navy}#1\par}
+ \vspace{14.9pt}
+ {\fontsize{12.2}{14.6}\selectfont\color{navy}Adam Henriksson\par}
+ {\sffamily\fontsize{10}{13.7}\selectfont\color{teal}Revised December 26, 2026\par}}
+ \vspace{22.5pt}
+ {\fontsize{10.75}{13.35}\selectfont\noindent\textcolor{navy}{\textbf{Abstract.}}\enspace #2\par}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textcolor{navy}{\textbf{#1.}}\enspace\ignorespaces}
+\newcommand{\toolsnote}{\Needspace{4\baselineskip}\lead{Use of AI tools}The research, the programs and a draft of this paper were developed with the assistance of AI models. The main AI contributions to the proof came from \mbox{GPT-6.3 Astra}. The author is responsible for the content.\par}
+\newcommand{\Pord}{\mathcal P}
+\newcommand{\Eexp}{\mathcal E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Qa}{\overline{\Q}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tO}{\widetilde O}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\zen}[1]{\href{https://doi.org/10.5281/zenodo.#1}{\mbox{Zenodo #1}}}
+\newcommand{\refs}{\small\begin{thebibliography}{99}\setlength{\itemsep}{3.2pt}\setlength{\parsep}{0pt}\raggedright}

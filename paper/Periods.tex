@@ -1,0 +1,457 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\input{layout}
+\linespread{1.110}
+\newcommand{\runtitle}{Transcendental numbers and their binary digits}
+\hypersetup{pdftitle={Transcendental numbers and their binary digits: A characterization of ordinary and exponential periods},pdfsubject={Binary digit criteria for ordinary and exponential periods}}
+\begin{document}
+\paperhead{Transcendental numbers and their binary digits:\\A characterization of ordinary and exponential periods}{We characterize the transcendental numbers that are ordinary periods and those that are exponential periods over $\Qa$. For each class we form two nondecreasing integer sequences from the binary digits of the real and imaginary parts of $z$. Each term uses finitely many digits. Then $z$ is a transcendental member of the class if and only if the first sequence tends to infinity and the second is bounded. We also show that every exponential period is a single integral of $\ee^{-s+iv}$ over a closed semialgebraic set with nonempty interior. We present a computer-assisted proof, verified in Lean. The results have not been independently reviewed.}
+\section{Introduction}
+The area of the unit disk gives us an integral for $\pi$. Suppose we know a number only through its binary digits. How can we tell whether it is a period?
+
+Write $\Pord$ for the ordinary periods of Kontsevich and Zagier \cite{KZ} and $\Eexp$ for the naive exponential periods over $\Qa$ in \cite[Definition 0.2]{CHH}. We give the integral definitions in Sections~\ref{sec:ordinary} and~\ref{sec:local}. The criterion in Theorem~\ref{th:counter} uses two searches. One looks for a nonzero polynomial with integer coefficients that vanishes at the given number. The other looks for a finite description of a period with the given digits. A wrong candidate in either search can be ruled out after finitely many digits.
+
+We start with a geometric question. Commelin, Habegger and Huber ask whether, in defining absolutely convergent exponential periods, the domain of integration can have the same dimension as the ambient real space \cite[Remark 5.22]{CHH}. We give an affirmative answer over $\Qa$, allowing the ambient dimension to vary.
+
+Write a point of $\R^D$ as $(s,v,w)$, where $w\in\R^{D-2}$. Put
+\begin{align*}
+ Q_D&=[-D,D]^D,\\
+ H_D&=\{(s,v,w): s\ge-D,\ |v|\le D,\ |w_j|\le D(1+s+D)^D\text{ for all }j\}.
+\end{align*}
+\begin{theorem}\label{th:forms}
+For every $z\in\C$ we have
+\begin{align}
+ z\in\Pord&\iff z=\int_S(s+iv)\dd X \quad\text{for some }S\subset Q_D,\label{eq:o}\\
+ z\in\Eexp&\iff z=\int_S\ee^{-s+iv}\dd X \quad\text{for some }S\subset H_D.\label{eq:e}
+\end{align}
+Here $D\ge3$ may vary, $S$ is semialgebraic over the real algebraic numbers and $\dd X$ is Lebesgue measure. In both cases we may require $S$ to be the closure of its nonempty interior. In \eqref{eq:o} we may in addition require $\vol S=1$.
+\end{theorem}
+
+\Needspace{6\baselineskip}For example, over each point $(x,y)$ of the unit square take an interval of length one in $s$, centered at $4$ if $x^2+y^2\le1$ and at zero otherwise. Give $v$ the interval $[-1/2,1/2]$. The volume is one. The first moment in $s$ is four times the area of the quarter disk, hence $\pi$, and the moment in $v$ vanishes. The largest value of $s$ is $9/2$, so we take the product with one more unit interval to fit the set in $Q_5$. Neither the volume nor the two moments change.
+
+In \cite[Remark 5.22]{CHH} Commelin, Habegger and Huber explain how their argument gives integer linear combinations of full-dimensional integrals with continuous semialgebraic exponents. In \cite[Lemma 1]{RP} we used a linear exponent and a finite sum with coefficients $1,-1,i,-i$ for the bounded-strip class. In \eqref{eq:e} there is just one domain and the coefficient is one.
+
+How can we absorb a minus sign into the domain? A positive real coefficient can serve as the length of an interval. To deal with a negative or an imaginary coefficient we let this length vary with the argument of the exponential. The same interval of arguments, of length six, works for every coefficient. We prove this in Lemma~\ref{lem:h}.
+
+For the arithmetic criterion we use sums on a cube. Earlier papers used densities of primes \cite{PP,PD} and rational grid sums \cite[Theorem 1]{AT}. The sets in Theorem~\ref{th:forms} can all be described by Boolean combinations of sign conditions on integer polynomials. Indeed, specify each algebraic coefficient by a polynomial and a rational isolating interval, eliminate the additional variables and clear denominators. Throughout, semialgebraic sets and maps are defined over the real algebraic numbers unless otherwise stated.
+
+The criterion in Theorem~\ref{th:counter} concerns the entire sequence of digits. Whether a finite decision is possible depends on how the number is given. For instance, for a certain computable real $\xi$ we can decide membership in both classes for
+\[
+           \pi+\frac{P(\xi)}{Q(\xi)},\qquad P,Q\in\Q[X],\quad Q\ne0,
+\]
+by comparing the coefficients of $P$ and $Q$ (Corollary~\ref{cor:ratio}). If we are given only a program computing a transcendental real to any prescribed accuracy, no decision procedure works for every such real (Theorem~\ref{th:hard}).
+
+\section{Ordinary periods}\label{sec:ordinary}
+A real period is an absolutely convergent integral of a rational function on a semialgebraic set, with the function and set defined over $\Q$. We omit the zeros of the denominator. A complex number is a period if its two components are real periods. The implication from right to left in \eqref{eq:o} follows at once by integrating $s$ and $v$ separately.
+
+For the other implication we need only differences of bounded volumes, as in Huber and M\"uller-Stach \cite[Section 12.2]{HMS}. Viu-Sos \cite[Theorem 1.1]{VS} obtains the stronger representation of a nonzero real period, up to sign, by the volume of a single compact semialgebraic set. We include the reduction we use, since it also explains why the base in the example can always be taken to be a cube.
+
+\begin{lemma}\label{lem:vol}
+If a semialgebraic set has finite volume, there is a bounded semialgebraic set of the same volume, possibly in a higher dimension.
+\end{lemma}
+\begin{proof}
+Suppose the dimension of the ambient space is $p\ge1$. Replace each section parallel to the first axis by the interval starting at zero with the same length, omitting the endpoints. Use the positive half-line if the length is infinite. The result is semialgebraic since a cylindrical decomposition expresses the length as a sum of differences of endpoints on finitely many pieces, with the infinite sections treated separately. We use the semialgebraic decomposition and dimension theorems of \cite{BCR,vDD} throughout.
+
+Repeat this for all the axes. Inclusion between two sections implies the corresponding inequality between their lengths, so downward closure in each of the preceding coordinates is preserved. By Tonelli's theorem the resulting lower set $A\subset(0,\infty)^p$ has the original volume. Write $p_0(y)=\prod_j y_j$. The box $\prod_j(0,y_j]$ lies in $A$ for $y\in A$. In particular $p_0(y)\le\vol A$.
+
+For $\epsilon>0$ the set $A\cap\{p_0\ge\epsilon\}$ is bounded. Otherwise the smaller boxes $\prod_j(y_j/2,y_j]$, of volume at least $2^{-p}\epsilon$, would lie arbitrarily far out in a set of finite measure. The supremum of each coordinate with $p_0\ge 1/r$ is therefore a finite semialgebraic function of $r\ge1$, taking the supremum to be zero for an empty set. Such a function grows at most polynomially. On a final interval it satisfies a polynomial relation and one can apply the root bound after dividing by the leading coefficient. Taking $r=\max(1,1/p_0(y))$, we obtain constants $C$ and $L\in\N$ with
+\[
+          \max(1,y_j)p_0(y)^L\le C \quad (y\in A,\ 1\le j\le p).
+\]
+
+Put $N=2pL+1$. Map the open unit cube onto the positive orthant by $u_j=x_j/(1-x_j)$ and $y_j=u_j^N$. Its Jacobian $J$ satisfies
+\[
+ J=\prod_j Nu_j^{N-1}(1+u_j)^2,\qquad
+ J^N=N^{pN}\prod_j\big[(1+u_j)^Np_0(y)^L\big]^2.
+\]
+Thus $J$ is bounded over the inverse image of $A$, since $(1+u_j)^N\le2^N\max(1,y_j)$. The subgraph $0<t<J(x)$ over this inverse image is the desired set. In dimension zero the assertion is immediate.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:o}]
+Separate the positive and negative parts of each integrand and introduce a height variable. All four volumes are finite. Apply Lemma~\ref{lem:vol} to each of the four sets. A rational translation and dilation then express each volume as a rational multiple of the volume of a subset of a unit cube. Taking products with unit intervals makes the dimensions equal. Hence for some rational linear combinations $g,h$ of indicators of semialgebraic subsets of $[0,1]^p$ we have
+\[
+                   z=\int_{[0,1]^p}(g(x)+ih(x))\dd x .
+\]
+Over every $x$ take the square
+\[
+                 |s-g(x)|\le\tfrac12,\qquad |v-h(x)|\le\tfrac12 .
+\]
+Its area is one. Its two moments are $g(x)$ and $h(x)$. Fubini's theorem now gives both conclusions. Taking the closure of the interior changes only a semialgebraic set of measure zero. Products with unit intervals increase $D$ until the set lies in $Q_D$.
+\end{proof}
+
+\section{Exponential periods in real coordinates}\label{sec:local}
+In the notation of \cite[Definition 0.2]{CHH} the integral is
+\begin{equation}\label{eq:naive}
+                       \int_G \ee^{-f}\omega .
+\end{equation}
+Here $G\subset\C^N$ is closed, semialgebraic and pseudo-oriented, of real dimension $d$. The rational function $f$ and the rational $d$-form $\omega$ are defined over $\Qa$ and regular on $G$. The restriction of $f$ to $G$ is proper, and for some real $r,t$,
+\begin{equation}\label{eq:strip}
+                 \Real f>r,\qquad |\Imag f|<t \quad\text{on }G.
+\end{equation}
+We use the numbering of the fourth arXiv version of \cite{CHH}. Lemmas 5.6 and 5.7 there allow algebraic coefficients and real coordinates.
+
+\lead{Local coordinates}
+Write $Z_j=X_j+iY_j$ and regard $G$ as a subset of $\R^{2N}$. Since $\dd Z_j=\dd X_j+i\dd Y_j$, we can write $\omega$ as a finite sum of terms
+\[
+              c(x)\dd L_1\wedge\cdots\wedge\dd L_d
+\]
+where each $L_j$ is a linear form in the real coordinates with coefficients in $\Qa$. The functions $c$ and $f$ are locally quotients of polynomials over $\Qa$ on principal open sets, with denominator nonzero there. In the other direction one can put a real domain in the real slice of complex affine space and use the same polynomial expressions in the complex coordinates.
+
+Specify the orientation by semialgebraic relatively open pieces, each with a coordinate projection to $d$ axes and a sign. Near every point of such a piece the projection has a $C^1$ inverse onto a neighborhood in $G$. On overlaps the two signs agree if the change of coordinates has positive determinant and disagree if it has negative determinant. The part left out has dimension less than $d$. Equivalently, none of its projections to $d$ coordinate axes has interior. This is the coordinate description of the pseudo-orientation on the regular part in \cite[Definition 3.14]{CHH}. One obtains the pieces by taking the nonsingular coordinate minors and separating the two orientations. For $d=0$ we sum over the finitely many points with their signs.
+
+A single denominator suffices for each locally regular function $c$. Indeed the polynomials $q$ such that $qc$ agrees with a polynomial on $G$ form an ideal. At every point some such $q$ is nonzero. Multiply a local numerator and denominator by the polynomial defining the principal open set to make the identity hold off that set as well. By Hilbert's basis theorem we may choose finitely many generators $q_j$. Write $q_jc=p_j$ on $G$. Then
+\[
+                  c=\frac{\sum_j\overline{q_j}p_j}{\sum_j\overline{q_j}q_j}
+                      \quad\text{on }G .
+\]
+Conjugation here acts on the coefficients, since the variables are real. This also applies to $f$. In particular the real and imaginary parts are continuous semialgebraic functions on $G$.
+
+\lead{Integration on a piece}
+A local inverse is semialgebraic after restriction to sufficiently small boxes with rational endpoints. Its graph is cut out by $G$, the boxes and the projection equation. On a given signed piece the fibers are discrete semialgebraic sets and so are finite, with a uniform bound. Order each fiber lexicographically and separate the points according to their rank. This makes the projection one-to-one on each of finitely many sets. Assign overlaps in a fixed order and take relative interiors in the smooth part. The frontiers discarded in doing this have dimension less than $d$. The inverse maps on the open pieces are $C^1$ by local invertibility.
+
+For such an inverse $\gamma$, the integrand of a term in the local coordinates, apart from the sign, is
+\[
+       \ee^{-f(\gamma(x))} c(\gamma(x))
+            \det\left(\frac{\partial(L_j\circ\gamma)}{\partial x_k}\right)_{j,k=1}^d .
+\]
+An exceptional set of dimension less than $d$ projects to a null set. On the common refinement of two partitions, the chain rule gives the transition determinant and the orientation supplies its sign. Change of variables gives the same answer for either partition, also when compatible markings omit different exceptional sets. For this argument it remains to show absolute convergence.
+
+\begin{lemma}\label{lem:sheets}
+The integral \eqref{eq:naive} is a finite sum of absolutely convergent terms
+\begin{equation}\label{eq:sheet}
+            c\int_U w(x)\ee^{-a(x)+ib(x)}\dd x ,
+\end{equation}
+where $c\in\{1,-1,i,-i\}$, $U\subset\R^d$ is semialgebraic, and $a,b,w$ are real semialgebraic functions with $w\ge0$. There are positive integers $C,H,B,m$ such that
+\begin{equation}\label{eq:growth}
+ a\ge-H,\qquad |b|\le B,\qquad
+ \max(\|x\|_\infty,w(x))\le C(1+a(x)+H)^m .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $f=a-ib$. Expand each wedge by multilinearity into real coordinate wedges. For one of these, project onto precisely the coordinates in the wedge. Where the projection has rank less than $d$ the wedge vanishes. Elsewhere we can use this projection as the coordinate map. Splitting into graphs as above, the wedge pulls back to the signed base volume form. In particular we need no bound on derivatives of a graph near its boundary. Separate the real and imaginary parts of the coefficient and then their signs.
+
+Choose $H,B$ using \eqref{eq:strip}. The set $G\cap\{a\le u\}$ is compact by properness, since we are taking the inverse image on $G$ of a closed rectangle. The maximum absolute value of all coordinates and coefficients on this set, taken as zero when empty, is a semialgebraic function of $u$. Its polynomial growth gives \eqref{eq:growth}. On $j\le a+H<j+1$ the base lies in a box of side $2C(j+2)^m$ and the absolute integrand is at most $C(j+2)^m\ee^{H-j}$. Summing over $j\ge0$ proves convergence for each wedge separately, hence also for the original determinant.
+\end{proof}
+
+\section{One domain with a linear exponent}
+An interval of length $2\pi$ makes the integral of $\ee^{it}$ vanish, but $2\pi$ is not an algebraic endpoint. We use $[0,6]$ instead and vary the width of the region by a positive polynomial. The same construction gives the four coefficients in Lemma~\ref{lem:sheets}.
+
+\begin{lemma}\label{lem:h}
+Let $\alpha,\beta\in\Q$ with $|\alpha|,|\beta|\le1$. There is an $h\in\Q[t]$ with $25\le h\le83$ on $[0,6]$ and
+\[
+                    \int_0^6 h(t)\ee^{it}\dd t=\alpha+i\beta .
+\]
+\end{lemma}
+\begin{proof}
+Put
+\begin{align*}
+ P_0(t)&=(1-t/6)^2\big((\alpha-\beta/3)t-\beta\big),\qquad R(t)=t^2(6-t)^2,\\
+ P(t)&=P_0(t)-R(t),\qquad h(t)=-P''(t)-P(t).
+\end{align*}
+Then $P(0)=-\beta$, $P'(0)=\alpha$ and $P(6)=P'(6)=0$. An antiderivative of $h(t)\ee^{it}$ is $(-P'(t)+iP(t))\ee^{it}$. This proves the integral identity.
+
+Subtracting $R$ preserves the four endpoint values and adds a positive term to $h$. In fact, for $y=t-3$,
+\[
+                 R+R''=(y^2-3)^2+36 .
+\]
+This lies between $36$ and $72$. The formula for $P_0$ gives $|P_0|\le9$ and $|P_0''|\le 9/18+2(4/3)/3<2$ on the interval. These bounds give the result.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:e}]
+First take a term in \eqref{eq:sheet}. We can even allow $c=u+iv_0\in\Q(i)$. Take $A=1+|u|+|v_0|$ and use Lemma~\ref{lem:h} with $\alpha=u/A$ and $\beta=v_0/A$. Over $x\in U$ introduce three coordinates with
+\begin{equation}\label{eq:lift}
+ s>a(x),\qquad 0<v-b(x)<6,\qquad
+ 0<y<A w(x)h(v-b(x)).
+\end{equation}
+The integral in $y$ supplies the length of the last interval. Integrating in $v$ gives $cw(x)\ee^{ib(x)}$ and the remaining integral in $s$ gives the factor $\ee^{-a(x)}$. Absolute convergence follows from Lemma~\ref{lem:sheets} and boundedness of $h$.
+
+Before combining the regions, include one more, given by
+\[
+                 s>0,\quad 0<v<6,\quad 0<y<h(v)
+\]
+with $\alpha=\beta=0$. Its integral is zero and its interior is nonempty. This covers the case of an empty sum. Take products with unit intervals to give all the regions the same dimension. Number the regions and give the $j$th one an extra coordinate in $(j,j+1)$. They are now disjoint.
+
+By \eqref{eq:growth}, $s\ge-H$, $|v|\le B+6$ and the remaining coordinates are bounded by $C'(1+s+H)^m$ for some $C'$. Taking products with enough unit intervals puts the entire union inside $H_D$. This set is closed, so taking the closure of the interior of the union keeps it in $H_D$ and preserves the integral.
+
+Conversely, the volumes of the sections of $H_D$ at fixed $s$ grow at most polynomially in $s+D$, so every integral on the right of \eqref{eq:e} converges absolutely. Up to a null set we may take the closure of the interior. An empty interior gives zero, for which we have just given a representative. Otherwise use the usual orientation on the interior and embed the domain in the real slice of $\C^D$. Take
+\[
+                   f=Z_1-iZ_2,\qquad \omega=\dd Z_1\wedge\cdots\wedge\dd Z_D .
+\]
+The real part of $f$ is greater than $-D-1$ and the imaginary part has absolute value less than $D+1$. An upper bound on $s$ bounds all other coordinates. Thus the inverse image of a compact set is closed and bounded. This proves properness and completes Theorem~\ref{th:forms}.
+\end{proof}
+
+\lead{The dimension question}
+By \cite[Theorem 12.4]{CHH}, the absolutely convergent exponential periods of Definition 5.18 in that paper coincide with the naive exponential periods. For our representative, $v$ is bounded, so the only possible direction of $f=s-iv$ at infinity is the positive real direction. Thus one may require $G\subset\R^D$ and $\dim G=D$ in their Remark 5.22 over $\Qa$. This application uses the condition on directions at infinity in their definition.
+
+\section{Rational sums on the cube}\label{sec:grids}
+To compare a proposed period with the first $n$ binary digits, we will approximate it by a rational sum with error $O(4^{-n})$. Every choice of the finite data below gives a convergent sequence. We take $\N=\{0,1,\ldots\}$.
+
+Let $\mathcal C_0=\Pord$ and $\mathcal C_1=\Eexp$. A description for one real component is a finite list. Each entry specifies an integer $d\ge1$, a sign formula $\Phi$ in $d$ variables and a rational $c$. For $\mathcal C_1$ it also specifies $m,H,B\in\N$, two coordinate indices $j,k$ and a choice of cosine or sine. The indices may coincide. In the exponential case, for $x\in[0,1)^d$ put
+\[
+          a=\frac{x_j}{1-x_j},\qquad b=Bx_k .
+\]
+An ordinary entry and an exponential entry represent, respectively,
+\begin{align}
+  &c\,\one_\Phi(x),\label{eq:plain}\\
+  &c\,\one_\Phi(x)(1+a)^m\ee^{H-a}\,\tau(b),
+                 \qquad \tau=\cos\ \text{or}\ \sin .\label{eq:block}
+\end{align}
+For a list $\ell$ let $M_e(\ell)$ be the sum of the integrals of its entries over their respective cubes, using \eqref{eq:plain} for $e=0$ and \eqref{eq:block} for $e=1$. The empty list has sum zero.
+
+\begin{proposition}\label{pr:lists}
+For $e=0,1$ we have
+\[
+             z\in\mathcal C_e\iff
+                 z=M_e(\ell)+iM_e(\ell')\quad\text{for two finite lists }\ell,\ell'.
+\]
+\end{proposition}
+\begin{proof}
+For ordinary periods this follows from the construction of $g$ and $h$ in Section~\ref{sec:ordinary}. The same unit squares turn any two lists back into a pair of moments.
+
+For exponential periods we first give a short deduction from \eqref{eq:e}. Split $v$ at zero and in the two halves substitute
+\[
+ s=a-D,\qquad a=\frac{r}{1-r},\qquad v=\pm Dt,\qquad
+ w_\nu=D(1+a)^D(2u_\nu-1).
+\]
+Here $r,t,u_\nu$ range from zero to one. The absolute Jacobian is
+\[
+         D(2D)^{D-2}(1+a)^{2+D(D-2)}.
+\]
+After clearing the positive denominators the condition on $S$ becomes a sign formula on the cube. Taking the two components yields \eqref{eq:block}, with a change of sign for the sine on the negative half. The endpoints omitted in the substitution have measure zero.
+
+Conversely, in \eqref{eq:block} change from $x_j$ to $a$ and keep the other coordinates. The Jacobian contributes $(1+a)^{-2}$. The function $b$ is bounded and rational in these variables, also when $k=j$. The exponent $a-H-ib$ is proper on the closed support in $[0,\infty)\times[0,1]^{d-1}$, and the coefficient $c(1+a)^{m-2}$ is regular there. Taking the closure of the interior suffices, as in Theorem~\ref{th:forms}. The two choices of $\tau$ are obtained by using $b$ and $-b$ and taking the sum or difference with factors $1/2$ or $1/(2i)$. These terms can be added by \eqref{eq:lift}. This also proves the assertion when either list is empty.
+\end{proof}
+
+\lead{A direct reduction}
+There is another way to get \eqref{eq:block}, starting with the individual terms of Lemma~\ref{lem:sheets}. This is the order used in the formal proof. It avoids putting the terms together in one domain. Split the base into orthants and take $|x_\nu|=u_\nu/(1-u_\nu)$. The Jacobian is $\prod_\nu(1+|x_\nu|)^2$. By \eqref{eq:growth} the resulting nonnegative weight is still bounded by a polynomial in $1+a+H$. Extend the weight by zero off the transformed domain. There we may set both $a$ and $b$ to zero.
+
+Split according to the sign of $b$ and use the parity of sine and cosine. For $0\le b\le B$ with $B>0$ use
+\[
+  \sin b=\int_0^1\one_{\{Bt<b\}} B\cos(Bt)\dd t,\qquad
+  \cos b=1-\int_0^1\one_{\{Bt<b\}} B\sin(Bt)\dd t .
+\]
+The term $1$ uses cosine with zero argument. Write $a'=a+H\ge0$. Next use
+\[
+            \ee^{-a}=\int_{a'}^\infty \ee^{H-s}\dd s,\qquad
+            s=\frac r{1-r}.
+\]
+The Jacobian contributes $(1+s)^2$. On $s>a'$ the remaining nonnegative weight $W$, including the indicator and the Jacobians, satisfies $W\le C(1+s)^m$ for some positive integer $C$ and $m\in\N$. Introduce a last variable in the unit interval and keep it below $W/(C(1+s)^m)$. The new condition is semialgebraic, and the factor $C$ goes into the rational coefficient. Integration in the last variable recovers the original weight. This gives \eqref{eq:block} directly, including its polynomial factor.
+
+\lead{The sums}
+For $n\ge0$ put $J=4^n$. Use the grid
+\[
+            \{0,1/J,\ldots,(J-1)/J\}^d
+\]
+for each entry. For \eqref{eq:plain} take the arithmetic mean of the values at these points. For \eqref{eq:block} replace the values by rational numbers before taking the mean. Use zero if $a>J$ or $b>2^n$. At every other point put
+\[
+ L=J^{m+5},\quad \widehat a=\frac{\lfloor La\rfloor}{L},\quad
+ \widehat b=\frac{\lfloor Lb\rfloor}{L},\quad
+ y_0=1+\frac{H-\widehat a+i\widehat b}{L}.
+\]
+Since $L=2^{2n(m+5)}$, we can approximate $y_0^L$ by $2n(m+5)$ successive squarings. After each squaring round both coordinates down to multiples of $L^{-4}$. For cosine use the real part of the final result and for sine use its imaginary part. Multiply this by $c\,\one_\Phi(x)(1+\widehat a)^m$. Write $S_e(\ell,n)$ for the sum of the means for the list $\ell$.
+
+\begin{lemma}\label{lem:rate}
+For each fixed $e,\ell$ there are $K$ and $n_0$ such that
+\[
+                  |S_e(\ell,n)-M_e(\ell)|\le K\,4^{-n}\qquad(n\ge n_0).
+\]
+\end{lemma}
+\begin{proof}
+First use exact values at the grid points. The weight multiplying $\one_\Phi$ is bounded, as are its first partial derivatives. In differentiating with respect to $x_j$ the factor $(1+a)^2$ is absorbed by the exponential decay. This holds also if $j=k$.
+
+On any line parallel to a coordinate axis the number of roots of the nonzero restricted polynomials is bounded by the sum of their degrees. Identically zero restrictions have constant sign. Hence only a bounded number of grid intervals on the line can contain a change of the indicator, including at the endpoints. Their contribution to the error is $O(J^{-1})$. On the remaining intervals the derivative bound gives the same order in total. Replace the averages by integrals one coordinate at a time. The bound is uniform in the other coordinates, so the total error is $O(J^{-1})$. This is the slicing argument behind the lattice estimate of Davenport \cite{Dav}.
+
+For all sufficiently large $n$ neither cutoff affects a grid point, since $a\le J-1$ and $b\le B$. Replacing $a,b$ by their rounded values changes the weighted expression by $O((1+J)^m/L)$. Write $u=H-\widehat a+i\widehat b$. We have $|u|=O(J)$ and $\Real u\le H$. For large $J$,
+\[
+  L\log(1+u/L)=u+O(J^2/L),\qquad
+  |(1+u/L)^L-\ee^u|=O(J^2/L).
+\]
+The first formula uses the power series at one. The second uses the upper bound on the real part.
+
+It remains to control the intermediate roundings. Choose a constant $C\ge0$ with $|1+u/L|\le\exp(C/L)$, which is possible by the same estimate. Divide the absolute error after $q$ squarings by $\exp(C2^q/L)$ and call the result $d_q$. Factoring the difference of two squares gives
+\[
+           d_0=0,\qquad d_{q+1}\le 2d_q+d_q^2+2L^{-4}.
+\]
+For $d_q\le1$ the right side is at most $3d_q+2L^{-4}$. Induction gives $d_q\le(3^q-1)L^{-4}\le L^{-2}$ for $q\le\log_2 L$, which verifies the assumed bound. Restoring the exponential factor costs at most $\ee^C$. Multiplication by $O((1+J)^m)$ leaves a total arithmetic error $O(J^{m+2}/L)$. Adding the grid error proves the lemma.
+\end{proof}
+
+It follows that, for either class,
+\begin{equation}\label{eq:lim}
+ z\in\mathcal C_e\iff
+      z=\lim_{n\to\infty}\big(S_e(\ell,n)+i S_e(\ell',n)\big)
+                   \quad\text{for some }\ell,\ell'.
+\end{equation}
+We will absorb the constants in Lemma~\ref{lem:rate} by shifting the index of each sum.
+
+\section{A criterion on the binary digits}\label{sec:prefix}
+Put
+\[
+           r_n=\lfloor 2^n\Real z\rfloor,\qquad
+           t_n=\lfloor 2^n\Imag z\rfloor,\qquad
+           z_n=2^{-n}(r_n+i t_n).
+\]
+The integer $r_0$ is the floor of $\Real z$. For $n\ge1$ the difference $r_n-2r_{n-1}$ is the $n$th binary digit of $\Real z-r_0$. The same rule with $t_n$ gives the digits of the fractional part of $\Imag z$. This convention works also for negative components and chooses the expansion ending in zeros at a dyadic rational.
+
+We run two searches. In each, encode the candidates by natural numbers so that decoding is effective and every candidate has a code. Discard unused codes.
+
+\lead{The algebraic search}
+A candidate is an integer polynomial $P(X)=\sum_j p_j X^j$, given by its coefficient list. Discard the zero polynomial. Put $A=4+|r_1|+|t_1|$. On question $n\ge0$, let $m=n+1$ and discard $P$ if
+\begin{equation}\label{eq:reject}
+             |P(z_m)|^2>
+       \left(2^{1-m}\sum_{j\ge1}j|p_j|A^{j-1}\right)^2 .
+\end{equation}
+This compares two rational numbers. The points $z,z_m$ lie in the disk of radius $A$, and $|z-z_m|\le2^{1-m}$. Factoring $z^j-z_m^j$ shows that \eqref{eq:reject} implies $P(z)\ne0$. Conversely, if $P(z)\ne0$, the left side of \eqref{eq:reject} tends to $|P(z)|^2>0$ while the right side tends to zero. A polynomial survives every question precisely when it is nonzero and vanishes at $z$.
+
+\lead{The period search}
+A candidate for $\mathcal C_e$ consists of two lists $\ell,\ell'$ and two integers $k,k'\ge0$. To pass question $n$ it must satisfy both inequalities
+\begin{equation}\label{eq:pass}
+ |r_n-2^n S_e(\ell,n+k)|\le2,\qquad
+ |t_n-2^n S_e(\ell',n+k')|\le2 .
+\end{equation}
+For example, the indicators of $[0,1)$ and $(0,1)$ both have integral one. At $n=2$ their grid averages are $1$ and $15/16$, since the grid includes zero. The offsets in \eqref{eq:pass} allow for this kind of error.
+
+If $z\in\mathcal C_e$, choose lists as in Proposition~\ref{pr:lists}. Take $k\ge n_0$ with $K4^{-k}\le1$ in Lemma~\ref{lem:rate}, and likewise for $k'$. Then the error in each scaled sum is at most $2^{-n}$. The floor changes the scaled coordinate by at most one, so \eqref{eq:pass} holds for every $n$. Conversely, if one candidate passes for every $n$, each sum is within $3\cdot2^{-n}$ of the corresponding coordinate. Taking limits gives membership by Proposition~\ref{pr:lists}. Here we used only that $r_n,t_n$ differ from the scaled coordinates by at most one.
+
+\lead{The two counters}
+At stage $h$ test each code below $h$ on questions $0,\ldots,h-1$. The counter is the least surviving code, or $h$ if none survives. Write $C_A(h)$ for the algebraic search and $C_e(h)$ for the period search.
+
+\begin{theorem}\label{th:counter}
+For either class, the two counters are nondecreasing. Their values at stage $h$ use only $r_j,t_j$ with $0\le j\le h$. For every complex number $z$,
+\[
+ z\in\mathcal C_e\setminus\Qa\quad\Longleftrightarrow\quad
+ C_A(h)\longrightarrow\infty\quad\text{and}\quad
+                 \sup_h C_e(h)<\infty .
+\]
+\end{theorem}
+\begin{proof}
+On passing from stage $h$ to stage $h+1$ we can discard further codes, but the only new code is $h$. Neither counter can decrease. At stage zero both counters are zero, and at positive stages \eqref{eq:reject} needs at most the $h$th prefix while \eqref{eq:pass} needs at most the $(h-1)$st. A code surviving every question bounds its counter, including at the stages before it is introduced. If no code survives, every finite collection is eventually discarded. The two survival conditions just proved give the assertion.
+\end{proof}
+
+For instance $\pi$ satisfies the criterion for both classes. The area of the closed unit disk is $\pi$, and the same disk with $f=0$ gives the exponential integral. For an algebraic $\alpha\ne0$, take one positively oriented point, $f=-\alpha$ and the constant $0$-form $1$. This gives $\ee^\alpha\in\Eexp$. By the Hermite--Lindemann theorem this value is transcendental. This also gives the transcendence of $\pi$ since $\ee^{i\pi}=-1$. For a nonzero real algebraic $x$, both $\sin x$ and $\cos x$ are exponential periods by the two exponentials $\ee^{ix},\ee^{-ix}$. Algebraicity of either would give a quadratic equation over $\Qa$ for $\ee^{ix}$. Thus both satisfy the exponential criterion.
+
+\section{A number outside both classes}\label{sec:xi}
+We now use the speed of the approximation in Lemma~\ref{lem:rate}. Yoshinaga \cite{Yosh} gave elementary rational approximations to ordinary periods and constructed a computable real which is not an ordinary period. Tent and Ziegler \cite[Corollary 6.4]{TZ} obtained the stronger lower-elementary bound for ordinary periods. Here a weaker bound suffices and applies to both classes.
+
+Let $F$ consist of the real numbers which have a primitive recursive rational approximation of error at most $2^{-n-1}$ on input $n$. A fixed constant factor in the error bound makes no difference, since we can increase the requested precision by a fixed integer. For the rational coding we use $\langle x,y\rangle=y^2+x$ if $x<y$ and $x^2+x+y$ otherwise. The associated rational is given by
+\[
+             \operatorname{dec}\big(\langle\langle u,v\rangle,w\rangle\big)=\frac{u-v}{w+1}.
+\]
+The pairing function, its inverses and the arithmetic operations on these codes are primitive recursive.
+
+\begin{lemma}\label{lem:F}
+The set $F$ is a subfield of $\R$, and every real number algebraic over $F$ lies in $F$. Both $\Pord$ and $\Eexp$ lie in $F(i)$.
+\end{lemma}
+\begin{proof}
+The assertion on real roots follows from the general result of Skordev \cite{Sk}, as explained by Tent and Ziegler \cite[Corollary 4.5]{TZ}. See also Selivanov and Selivanova \cite[Proposition 16]{SS}, who credit Peter Hertling for part (4). We give the argument for the approximation convention above.
+
+Addition and negation preserve the error bound up to a constant. For products use fixed upper bounds on the absolute values of the factors. To invert $x\ne0$, fix a rational $0<c<|x|$ and increase the precision until each approximation $y$ used satisfies $|y|\ge c/2$. Then $|1/y-1/x|\le 2|y-x|/c^2$. The bounds may depend on the individual numbers.
+
+Let $u$ be a real root of a nonzero polynomial over $F$. By taking derivatives we may suppose that it is a simple root of a polynomial $P$. On a sufficiently small rational interval about $u$ we have
+\[
+                   c|y-u|\le |P(y)|\le C|y-u|
+\]
+with positive rational $c,C$. On a grid of mesh at most $2^{-n}$ in this interval approximate each value of $P$ to within $2^{-n}$, using a fixed extra precision for its finitely many coefficients. Choose the grid point whose approximate value has smallest absolute value. A grid point within $2^{-n}$ of $u$ shows that the chosen point is within $(C+2)2^{-n}/c$ of $u$. This is a bounded search and gives a primitive recursive approximation.
+
+Finally, for each fixed list the sums in Section~\ref{sec:grids} use only integer arithmetic, rational operations and bounded loops with primitive recursive bounds. Lemma~\ref{lem:rate} supplies a fixed shift of $n$ sufficient for the required precision. Proposition~\ref{pr:lists} puts the two components of each period in $F$.
+\end{proof}
+
+The order in which we list the primitive recursive functions determines the number $\xi$. Write $T_0(n)=0$, $T_1(n)=n+1$ and let $T_2,T_3$ be the two projections for the pairing above. For $b=\langle j,k\rangle$ put
+\begin{align*}
+ T_{4b+4}(n)&=\langle T_j(n),T_k(n)\rangle, &
+ T_{4b+6}(n)&=T_j(T_k(n)),\\
+ T_{4b+5}(\langle x,n\rangle)&=U(x,n), &
+ T_{4b+7}(n)&=0,
+\end{align*}
+where $U(x,0)=T_j(x)$ and $U(x,n+1)=T_k(\langle x,\langle n,U(x,n)\rangle\rangle)$. These are the codes in the Lean mathematical library \cite{Mathlib} with unbounded search replaced by zero. The right sides only call rows of smaller index and use finite recursion in $n$. Thus the table is computable. Pairing, composition and primitive recursion give all primitive recursive maps $\N\to\N$.
+
+Set $a_0=1/2$, $\delta_j=16^{-j}/256$, and define
+\begin{equation}\label{eq:xi}
+  a_{j+1}=
+  \begin{cases}
+     a_j-\delta_j & \text{if }a_j<\operatorname{dec}(T_j(4j+11)),\\
+     a_j+\delta_j & \text{otherwise}.
+  \end{cases}
+  \qquad \xi=\lim_{j\to\infty}a_j .
+\end{equation}
+The first three terms are $1/2$, $129/256$ and $2065/4096$.
+
+\begin{theorem}\label{th:xi}
+The number $\xi$ is computable, belongs to $(0,1)$ and is transcendental over the field generated by all ordinary and exponential periods.
+\end{theorem}
+\begin{proof}
+The tail from $a_j$ is at most $16^{-j}/240$, so the sequence gives a computable real in the stated interval. At step $j$ we move away from the value in row $j$ by $\delta_j$. The sum of all subsequent steps is only $\delta_j/15$. The final distance from that entry is therefore greater than $\delta_j/16=2^{-(4j+11)-1}$. No row gives the prescribed approximation to $\xi$, so $\xi\notin F$.
+
+By Lemma~\ref{lem:F} this real number is transcendental over $F$. The extension $F(i)/F$ is algebraic, so $\xi$ is transcendental over $F(i)$ as well. This field contains both classes.
+\end{proof}
+
+\begin{corollary}\label{cor:ratio}
+Let $P,Q\in\Q[X]$ and $Q\ne0$. Then $\pi+P(\xi)/Q(\xi)$ is defined and transcendental. It belongs to either of the two classes if and only if $P$ is a rational multiple of $Q$.
+\end{corollary}
+\begin{proof}
+We have $Q(\xi)\ne0$ by Theorem~\ref{th:xi}. If the quotient equals $b\in F(i)$, then $P-bQ$ vanishes at $\xi$ and is therefore the zero polynomial. A nonzero coefficient of $Q$ gives $b\in\Q$. In this case the sum is $\pi$ plus a rational, a transcendental member of both classes. If $P$ is not proportional to $Q$, the quotient lies outside $F(i)$. Since $\pi\in F$, the sum also lies outside $F(i)$ and hence outside both classes. It is transcendental since every algebraic number has real and imaginary parts algebraic over $\Q$ and thus in $F$.
+\end{proof}
+
+In particular we can decide the question from the coefficients alone. Write $P=\sum p_jX^j$ and $Q=\sum q_jX^j$. Pad the shorter coefficient list with zeros and treat a zero denominator as undefined. For $Q\ne0$ the condition is $p_jq_k=p_kq_j$ for every pair of indices. For example, the first of the numbers
+\[
+          \pi+\frac{2+4\xi}{1+2\xi},\qquad \pi+\frac{1+\xi^2}{\xi}
+\]
+equals $\pi+2$ and belongs to both classes. The second belongs to neither. We need no digits of $\xi$ for either decision.
+
+\section{When the input is a program}\label{sec:programs}
+Suppose instead that two programs supply rational approximations to the real and imaginary parts of $z$. We call the pair a \emph{name} if both halt at every input $n$ and each error is at most $2^{-n-1}$. We consider the question only on valid names. We do not require a procedure for deciding whether the input is valid.
+
+\begin{theorem}\label{th:hard}
+On valid names, membership in either class is $\Sigma^0_2$-complete. Hardness holds even if the value is promised to be a transcendental real in $(0,1)$. On this promise neither membership nor nonmembership is semidecidable. No algorithm can produce a sequence of guesses that is eventually correct on every such input.
+\end{theorem}
+\begin{proof}
+Recall that a $\Sigma^0_2$ predicate has the form $\exists j\,\forall t\,R(u,j,t)$ with a primitive recursive relation $R$. For the upper bound, round $2^n$ times each supplied approximation to the nearest integer. The error from the exact scaled coordinate is at most one. Thus \eqref{eq:pass} still works. The existential witness consists of the two lists and their offsets. For every $n$ and every time bound, check the comparison if the calculations have finished by that time. A bounded simulation is primitive recursive. On valid names a failure eventually appears and a true comparison never causes rejection. This proves the upper bound without having to compute exact floors of computable reals.
+
+For the converse reduction we adapt the construction in \cite[Theorem 2]{PP}. Fix a primitive recursive $R$. Given $u$, we construct a name for a real number which belongs to both classes if $\exists k\,\forall t\,R(u,k,t)$ and to neither otherwise. Choose a rational $q$ with
+\[
+                    1/240<y=\pi+q<1-1/240 .
+\]
+By Lemma~\ref{lem:F} we can fix rational approximations $b_n$ to $y$ with error at most $\delta_n/16$. Start with a rational displacement $d=0$ and a row index $j=0$. At stage $n$ leave both unchanged unless
+\begin{equation}\label{eq:act}
+                  \forall k\le j\ \exists t\le n,\qquad \neg R(u,k,t).
+\end{equation}
+When \eqref{eq:act} holds, compare $b_n+d$ with $\operatorname{dec}(T_j(4n+11))$. Subtract $\delta_n$ from $d$ if the former is smaller and add it otherwise. Increase $j$ by one.
+
+The limit $x$ of $y+d$ lies in $(0,1)$ by the tail estimate in Theorem~\ref{th:xi}. At the beginning of stage $n$ the rational $b_n+d$ has error at most $\delta_n/16+16^{-n}/240\le2^{-n-1}$. This gives a valid name, using zero for the imaginary component. The program is fixed apart from its parameter $u$, so specializing its code gives a primitive recursive map on indices.
+
+If there is a $k$ with $\forall t\,R(u,k,t)$, the row index cannot pass it. Only finitely many changes take place, and $x$ is $\pi$ plus a rational. Otherwise every row is eventually used. A row used at stage $n$ misses the limit at its tested precision by at least
+\[
+             \delta_n-\delta_n/16-\delta_n/15>\delta_n/16.
+\]
+In this second case $x\notin F$. Lemma~\ref{lem:F} then implies that $x$ is transcendental and belongs to neither class. In the first case $x$ is transcendental and belongs to both. This proves hardness on the stated promise.
+
+To see why a limit procedure is impossible, enumerate the $\Sigma^0_2$ sets as $W_j$ by asking whether some witness avoids rejection by program $j$ at every finite time. This gives a uniform $\Sigma^0_2$ relation. The set $\{j:j\notin W_j\}$ cannot be any $W_j$, by substitution of its own index. Hence some $\Sigma^0_2$ set has a complement outside $\Sigma^0_2$. By the reduction, nonmembership cannot have a $\Sigma^0_2$ description on the promise. An eventually correct sequence would give such a description by asking for a stage after which every answer is negative. Even if the algorithm is only defined on promised inputs, bounded simulations suffice as above. A semidecision on either side would give eventually correct guesses by changing the initial answer when the computation halts.
+\end{proof}
+
+In the first example after Corollary~\ref{cor:ratio} the polynomials tell us that $1+2\xi$ cancels. A program returning approximations to the same number, $\pi+2$, need give no indication of this cancellation.
+
+\lead{Further results}In the supplement, \emph{Lattice sums and recurrence series for ordinary and exponential periods}, we sum over lattice points in $Q_D$ and $H_D$ and give explicit error bounds for both sums. The supplement also considers a stronger promise on the programs in Theorem~\ref{th:hard}, requiring polynomial time in the precision. The additional results have written proofs only.
+
+\Needspace{10\baselineskip}\lead{Formal proof}
+The source uses Lean 4.34.1, the Lean mathematical library \cite{Mathlib} and parts of OpenAI's mathematical library \cite{OAI}, including results on real algebraic sets and transcendence. For exponential periods the formalization starts with the local coordinates of Section~\ref{sec:local}. We explain their geometric interpretation on paper. The application to Remark 5.22 also uses the comparison theorem of Commelin, Habegger and Huber \cite[Theorem 12.4]{CHH}. The accompanying source lists the declarations for each numbered result.
+\toolsnote
+
+\pdfbookmark[1]{References}{bibliography}
+\refs
+\bibitem{BCR} J. Bochnak, M. Coste and M.-F. Roy, \emph{Real Algebraic Geometry}, Springer, 1998.
+\bibitem{CHH} J. Commelin, P. Habegger and A. Huber, \href{https://doi.org/10.5802/aif.3801}{\emph{Exponential periods and o-minimality}}, Ann. Inst. Fourier, published online October 30, 2026. We cite \arxiv{2007.08280v4}. Definition 0.2, Definition 5.18, Remark 5.22 and Theorem 12.4 correspond to Definition 1.2, Definition 6.18, Remark 6.22 and Theorem 13.4 in the journal.
+\bibitem{Dav} H. Davenport, \emph{On a principle of Lipschitz}, J. London Math. Soc. 26 (1951), 179--183.
+\bibitem{PP} A. Henriksson, \emph{Periods as densities of primes and the complexity of membership}, December 8, 2026, \zen{24970175}.
+\bibitem{PD} A. Henriksson, \emph{Prime densities and the bit complexity of exponential periods}, December 8, 2026, \zen{24988329}.
+\bibitem{AT} A. Henriksson, \emph{An arithmetic criterion and a recognition theorem for exponential periods}, December 13, 2026, \zen{25161596}.
+\bibitem{RP} A. Henriksson, \emph{Recognizing periods from rational approximations}, December 17, 2026, \zen{25361279}.
+\bibitem{HMS} A. Huber and S. M\"uller-Stach, \emph{Periods and Nori motives}, Ergebnisse der Mathematik und ihrer Grenzgebiete, 3rd series, vol. 65, Springer, 2017.
+\bibitem{KZ} M. Kontsevich and D. Zagier, \href{https://www.ihes.fr/~maxim/TEXTS/Periods.pdf}{\emph{Periods}}, in \emph{Mathematics Unlimited --- 2001 and Beyond}, Springer, 2001, 771--808.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, CPP 2020, 367--381, \arxiv{1910.09336}.
+\bibitem{OAI} OpenAI, \href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean}{\emph{OpenAI math}}, Lean sources, revision \texttt{25d68c071b48}.
+\bibitem{SS} V. Selivanov and S. Selivanova, \emph{Primitive recursive ordered fields and some applications}, \arxiv{2010.10189v2}.
+\bibitem{Sk} D. Skordev, \emph{Computability of real numbers by using a given class of functions in the set of the natural numbers}, Math. Log. Q. 48 (2002), suppl. 1, 91--106.
+\bibitem{TZ} K. Tent and M. Ziegler, \href{https://noah.nrw/ulbmshsnoah/download/pdf/4295661}{\emph{Computable functions of reals}}, M\"unster J. Math. 3 (2010), 43--66.
+\bibitem{vDD} L. van den Dries, \emph{Tame Topology and O-Minimal Structures}, London Mathematical Society Lecture Note Series 248, Cambridge University Press, 1998.
+\bibitem{VS} J. Viu-Sos, \emph{A semi-canonical reduction for periods of Kontsevich--Zagier}, \arxiv{1509.01097}.
+\bibitem{Yosh} M. Yoshinaga, \emph{Periods and elementary real numbers}, \arxiv{0805.0349}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,12 @@
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.trace
+*.export
+paper/build/
+paper/*.aux
+paper/*.out
+paper/*.log
+.DS_Store
